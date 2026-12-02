@@ -7,7 +7,7 @@ export const SITE = {
   smsHref: 'sms:+15623925311',
   email: 'Fiorininotary@gmail.com',
   emailHref: 'mailto:Fiorininotary@gmail.com',
-  web3formsAccessKey: import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ?? '',
+  web3formsAccessKey: import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY || '974ee67b-7c5e-4425-b3f4-79b406ae3956',
   instagramHandle: '@fiorini_notary',
   instagramHref: 'https://www.instagram.com/fiorini_notary/',
   serviceAreaLabel: 'Los Angeles County and Surrounding Areas',
