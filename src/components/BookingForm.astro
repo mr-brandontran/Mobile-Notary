@@ -13,6 +13,7 @@ const { compact = false } = Astro.props;
   id="fiorini-booking-form"
   class="space-y-4"
   data-booking-form
+  data-target-email={SITE.email}
 >
   <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
     <div>
@@ -196,7 +197,8 @@ const { compact = false } = Astro.props;
           preferredTime ? `Preferred Window: ${preferredTime}` : '',
           message ? `\nDetails:\n${message}` : '',
         ].filter(Boolean);
-        mailtoEl.href = `mailto:info@fiorinimobile.com?subject=${subject}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
+        const targetEmail = form.getAttribute('data-target-email') || 'Fiorininotary@gmail.com';
+        mailtoEl.href = `mailto:${targetEmail}?subject=${subject}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
       }
 
       confirmBox?.classList.remove('hidden');
