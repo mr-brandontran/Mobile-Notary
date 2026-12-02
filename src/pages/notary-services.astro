@@ -1,0 +1,178 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ServiceHero from '../components/ServiceHero.astro';
+import ChecklistGrid from '../components/ChecklistGrid.astro';
+import WhyChooseFiorini from '../components/WhyChooseFiorini.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+
+const notaryDocuments = [
+  'General Notarizations (Acknowledgments & Jurats)',
+  'Durable Power of Attorney & Health Care Directives',
+  'Revocable Living Trust & Estate Documents',
+  'Grant Deeds, Quitclaim Deeds & Interspousal Deeds',
+  'Affidavits, Sworn Statements & Oaths',
+  'Minor Travel Consent & Passport Forms',
+  'Hospital, Hospice & Senior Facility Signings',
+  'Signature by Mark (With Two Witnesses)',
+  'And More Custom Documents',
+];
+
+const specialties = [
+  {
+    eyebrow: 'Estate Planning',
+    title: 'Trusts, Estates & Power of Attorney',
+    description:
+      'Complete mobile notarization for revocable living trusts, durable powers of attorney, wills, and advance health care directives at home or your attorney’s office.',
+    href: '/notary-services/trusts-estates-poa/',
+    buttonLabel: 'Explore Trust & POA Notary',
+  },
+  {
+    eyebrow: 'Property & Title',
+    title: 'Grant Deeds, Quitclaim & Real Estate',
+    description:
+      'Recorder-compliant notarization for grant deeds, quitclaim deeds, interspousal transfers, and PCOR property filings across Los Angeles County.',
+    href: '/notary-services/deeds-real-estate/',
+    buttonLabel: 'Explore Deed & Real Estate Notary',
+  },
+  {
+    eyebrow: 'Urgent Bedside Visits',
+    title: 'Hospital & Senior Facility Signings',
+    description:
+      'Respectful, same-day bedside visits to LA County hospitals, skilled nursing centers, and assisted living facilities in English & Español.',
+    href: '/notary-services/hospital-senior-signings/',
+    buttonLabel: 'Explore Hospital Notary Services',
+  },
+];
+
+const steps = [
+  {
+    step: '01',
+    title: 'Schedule Your Location & Time',
+    detail: 'Call, text, or book online with your document count, LA County city, and preferred window—including evenings and weekends.',
+  },
+  {
+    step: '02',
+    title: 'Verify Valid Photo ID',
+    detail: 'Each signer presents an unexpired government-issued photo ID and signs the unsigned documents in the notary’s presence.',
+  },
+  {
+    step: '03',
+    title: 'Accurate Notarization on Site',
+    detail: 'Acknowledgments, jurats, and California-compliant certificates are completed cleanly so your paperwork is accepted the first time.',
+  },
+];
+
+const faqs = [
+  {
+    question: 'What types of ID are accepted for mobile notarization in California?',
+    answer: 'Acceptable identification includes a current California driver’s license or state ID, U.S. passport, or other qualifying government-issued photo ID under California Civil Code §1185. Two credible identifying witnesses may be used when qualifying.',
+  },
+  {
+    question: 'Can you notarize documents at a hospital or skilled nursing facility?',
+    answer: 'Yes. We frequently assist families with bedside Power of Attorney, advance health care directives, and trust signings at hospitals and senior living communities across Los Angeles County.',
+  },
+  {
+    question: 'Do I sign the document before the mobile notary arrives?',
+    answer: 'Please leave signature lines blank until we meet in person. For acknowledgments and jurats, signing or acknowledging in the notary’s physical presence is required.',
+  },
+];
+---
+
+<BaseLayout
+  title="Mobile Notary Services in Los Angeles County | Fiorini Mobile Notary"
+  description="Same-day mobile notary public in Los Angeles County for living trusts, powers of attorney, grant & quitclaim deeds, affidavits, travel consent, and hospital signings. English & Español."
+  serviceSchema={{
+    name: 'Mobile Notary Services in Los Angeles County',
+    serviceType: 'Mobile Notary Public',
+    description: 'On-demand traveling notary services across Los Angeles County for estate planning, real estate deeds, affidavits, and hospital signings.',
+  }}
+>
+  <ServiceHero
+    eyebrow="Mobile Notary Public · Los Angeles County"
+    title="Notary Services"
+    description="Convenient mobile notary services in Los Angeles County for individuals, families, attorneys, and businesses—available 7 days a week."
+    image="/images/service-notary.jpg"
+    imageAlt="Hand pressing a brass notary stamp onto official legal documents"
+  />
+
+  <ChecklistGrid
+    heading="Documents We Notarize Anywhere in LA County"
+    items={notaryDocuments}
+    ctaLabel="Book a Mobile Notary Appointment"
+    ctaHref="/contact/?service=Notary+Services"
+  />
+
+  <!-- Dedicated Specialty Subpages (Matching Dropdown Buttons) -->
+  <section id="specialties" class="border-b border-fiorini-border bg-fiorini-white py-16">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-fiorini-gold">
+          Specialized Notary Care
+        </p>
+        <h2 class="mt-2 font-display text-3xl font-medium text-fiorini-ink">
+          Dedicated Mobile Notary Services by Need
+        </h2>
+        <p class="mx-auto mt-3 max-w-2xl text-sm text-fiorini-muted sm:text-base">
+          Select a specialty below to view document requirements, California ID rules, and appointment options.
+        </p>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+        {
+          specialties.map((spec) => (
+            <div class="flex flex-col justify-between border border-fiorini-border bg-fiorini-cream/55 p-7">
+              <div>
+                <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-fiorini-gold-deep">
+                  {spec.eyebrow}
+                </p>
+                <h3 class="mt-2 font-display text-2xl font-medium text-fiorini-ink">
+                  {spec.title}
+                </h3>
+                <p class="mt-3 text-sm leading-relaxed text-fiorini-muted">{spec.description}</p>
+              </div>
+              <a
+                href={spec.href}
+                class="mt-6 inline-flex items-center justify-center bg-fiorini-ink px-5 py-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-fiorini-white transition hover:bg-fiorini-gold-deep"
+              >
+                {spec.buttonLabel} &rarr;
+              </a>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- How Mobile Notary Works -->
+  <section id="process" class="border-b border-fiorini-border bg-fiorini-cream/40 py-16">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-fiorini-gold">
+          Simple Three-Step Process
+        </p>
+        <h2 class="mt-2 font-display text-3xl font-medium text-fiorini-ink">
+          How Mobile Notarization Works
+        </h2>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+        {
+          steps.map((item) => (
+            <div class="border border-fiorini-border bg-fiorini-white p-7">
+              <span class="font-display text-2xl font-semibold text-fiorini-gold">{item.step}</span>
+              <h3 class="mt-3 font-sans text-sm font-bold uppercase tracking-[0.1em] text-fiorini-ink">
+                {item.title}
+              </h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-fiorini-muted">{item.detail}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <WhyChooseFiorini />
+  <FaqAccordion items={faqs} heading="Notary Service FAQs" />
+  <CtaBanner heading="Ready for a Mobile Notary to Come to You?" />
+</BaseLayout>

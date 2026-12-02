@@ -1,0 +1,95 @@
+---
+import '../styles/global.css';
+import { SITE } from '../data/site';
+import TopBar from '../components/TopBar.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import MobileActionBar from '../components/MobileActionBar.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  serviceSchema?: {
+    name: string;
+    serviceType: string;
+    description: string;
+  };
+}
+
+const { title, description, canonicalPath = Astro.url.pathname, serviceSchema } = Astro.props;
+const canonicalUrl = new URL(canonicalPath, Astro.site ?? 'https://fiorinimobile.com').toString();
+
+const notaryJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Notary',
+  name: SITE.name,
+  url: 'https://fiorinimobile.com',
+  telephone: '+1-562-854-8148',
+  email: SITE.email,
+  areaServed: {
+    '@type': 'AdministrativeArea',
+    name: 'Los Angeles County, CA',
+  },
+  availableLanguage: ['English', 'Spanish'],
+  openingHours: 'Mo-Su 07:00-21:00',
+  sameAs: [SITE.instagramHref],
+};
+
+const serviceJsonLd = serviceSchema
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      name: serviceSchema.name,
+      serviceType: serviceSchema.serviceType,
+      description: serviceSchema.description,
+      provider: {
+        '@type': 'Notary',
+        name: SITE.name,
+        telephone: '+1-562-854-8148',
+      },
+      areaServed: {
+        '@type': 'AdministrativeArea',
+        name: 'Los Angeles County, CA',
+      },
+      url: canonicalUrl,
+    }
+  : null;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/png" href="/images/fiorini-logo-light.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content="/images/hero-notary.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json" set:html={JSON.stringify(notaryJsonLd)} />
+    {serviceJsonLd && <script type="application/ld+json" set:html={JSON.stringify(serviceJsonLd)} />}
+  </head>
+  <body class="min-h-screen flex flex-col bg-fiorini-white text-fiorini-ink">
+    <TopBar />
+    <Header currentPath={Astro.url.pathname} />
+    <main class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+    <MobileActionBar />
+  </body>
+</html>

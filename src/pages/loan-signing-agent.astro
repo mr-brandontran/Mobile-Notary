@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ServiceHero from '../components/ServiceHero.astro';
+import ChecklistGrid from '../components/ChecklistGrid.astro';
+import WhyChooseFiorini from '../components/WhyChooseFiorini.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+
+const loanPackages = [
+  'Purchase Loan Closings',
+  'Refinance Loan Packages',
+  'Home Equity Lines of Credit (HELOC)',
+  'Reverse Mortgage Signings',
+  'Seller Closing Packages',
+  'Loan Modifications & Commercial Closings',
+];
+
+const faqs = [
+  {
+    question: 'Do you work directly with title companies, escrow officers, and mortgage lenders?',
+    answer: 'Yes. We are NNA-certified, background-screened, and carry E&O insurance to handle buyer, seller, refinance, HELOC, and reverse mortgage packages with crisp scanbacks and prompt FedEx/UPS drop-offs.',
+  },
+  {
+    question: 'Can you print dual-tray loan packages and provide same-day scanbacks?',
+    answer: 'Yes. Letter and legal dual-tray laser printing, organized package verification before departure, and same-day scanbacks or courier drops are supported so closings stay on schedule.',
+  },
+  {
+    question: 'Are evening and weekend mobile loan signings available for borrowers?',
+    answer: 'Yes. Borrowers often need after-work or Saturday appointments at home, and we accommodate flexible signing windows across Los Angeles County.',
+  },
+];
+---
+
+<BaseLayout
+  title="NNA Certified Loan Signing Agent in Los Angeles County | Fiorini Mobile Notary"
+  description="Accurate, detail-oriented, NNA-certified mobile Loan Signing Agent in Los Angeles County for purchase loans, refinances, HELOCs, reverse mortgages, and seller packages. Bilingual English & Español."
+  serviceSchema={{
+    name: 'NNA Certified Loan Signing Agent Services',
+    serviceType: 'Mortgage & Real Estate Loan Signing Agent',
+    description: 'Bilingual NNA-certified mobile loan signing agent serving title, escrow, and mortgage borrowers across Los Angeles County.',
+  }}
+>
+  <ServiceHero
+    eyebrow="NNA Certified · Background Screened · Bonded & E&O Insured"
+    title="Loan Signing Agent"
+    description="Professional mobile loan signing agent services in Los Angeles County—accurate, detail-oriented, and convenient for escrow, title, and borrowers."
+    image="/images/service-loan-signing.jpg"
+    imageAlt="Mortgage loan closing documents and borrower signature lines with black-and-gold fountain pen"
+  />
+
+  <ChecklistGrid
+    heading="Real Estate & Mortgage Loan Packages We Handle"
+    items={loanPackages}
+    ctaLabel="Schedule a Mobile Loan Signing"
+    ctaHref="/contact/?service=Loan+Signing+Agent"
+  />
+
+  <section class="border-b border-fiorini-border bg-fiorini-white py-16">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 gap-8 md:grid-cols-3">
+        <div class="border border-fiorini-border p-7">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-fiorini-gold">Zero Missed Initials</p>
+          <h2 class="mt-2 font-display text-xl font-medium text-fiorini-ink">Thorough Quality Checks</h2>
+          <p class="mt-2.5 text-sm leading-relaxed text-fiorini-muted">
+            Every Notice of Right to Cancel, Deed of Trust, PCOR, and signature page is reviewed at the table to prevent funding delays.
+          </p>
+        </div>
+        <div class="border border-fiorini-border p-7">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-fiorini-gold">Bilingual Tables</p>
+          <h2 class="mt-2 font-display text-xl font-medium text-fiorini-ink">English &amp; Español Signings</h2>
+          <p class="mt-2.5 text-sm leading-relaxed text-fiorini-muted">
+            Clear communication in English and Spanish keeps borrowers comfortable and informed as they review their closing documents.
+          </p>
+        </div>
+        <div class="border border-fiorini-border p-7">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-fiorini-gold">Prompt Return</p>
+          <h2 class="mt-2 font-display text-xl font-medium text-fiorini-ink">Same-Day Courier Drops</h2>
+          <p class="mt-2.5 text-sm leading-relaxed text-fiorini-muted">
+            Timely scanbacks when requested and immediate drop-offs before carrier cutoffs keep title and escrow timelines moving.
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-10 border border-fiorini-border bg-fiorini-cream/60 p-7 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-fiorini-gold-deep">Need Single-Document Property Help?</p>
+          <p class="mt-1 font-display text-xl text-fiorini-ink">Also notarizing standalone Grant Deeds, Quitclaim Deeds &amp; Interspousal Transfers.</p>
+        </div>
+        <a
+          href="/notary-services/deeds-real-estate/"
+          class="shrink-0 bg-fiorini-ink px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-fiorini-white transition hover:bg-fiorini-gold-deep"
+        >
+          Explore Deed Notarization &rarr;
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <WhyChooseFiorini />
+  <FaqAccordion items={faqs} heading="Loan Signing FAQs" />
+  <CtaBanner heading="Need a Reliable Loan Signing Agent in LA County?" />
+</BaseLayout>

@@ -1,0 +1,140 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BookingForm from '../components/BookingForm.astro';
+import ServiceIcons from '../components/ServiceIcons.astro';
+import { SERVICE_AREAS, SITE } from '../data/site';
+---
+
+<BaseLayout
+  title="Contact Us & Book an Appointment | Fiorini Mobile Notary"
+  description="Reach out to Fiorini Mobile Notary & Apostille Services to schedule a mobile notary, request an apostille or translation quote, or book a loan signing in Los Angeles County."
+>
+  <!-- 3-Column Contact Layout matching Board -->
+  <section class="border-b border-fiorini-border bg-fiorini-cream/70 py-14 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
+        <!-- Left Intro -->
+        <div class="lg:col-span-3">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-fiorini-gold">
+            Appointments &amp; Quotes
+          </p>
+          <h1 class="mt-2 font-display text-4xl font-semibold uppercase tracking-wide text-fiorini-ink">
+            Contact Us
+          </h1>
+          <p class="mt-4 text-sm leading-relaxed text-fiorini-muted sm:text-base">
+            We&rsquo;re here to help. Reach out to schedule an appointment or ask a question.
+          </p>
+          <div class="mt-6 border-t border-fiorini-border pt-5 text-xs leading-relaxed text-fiorini-muted">
+            Se habla Español. Same-day, evening, and weekend mobile appointments available throughout Los Angeles County.
+          </div>
+        </div>
+
+        <!-- Center Form -->
+        <div class="border border-fiorini-border bg-fiorini-white p-6 shadow-xs sm:p-8 lg:col-span-6">
+          <BookingForm />
+        </div>
+
+        <!-- Right Direct Contact Details -->
+        <div class="space-y-6 lg:col-span-3 lg:pl-4">
+          <a href={SITE.phoneHref} class="flex items-start gap-3.5 group">
+            <div class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center border border-fiorini-border bg-fiorini-white">
+              <ServiceIcons name="phone" class="h-4 w-4 text-fiorini-gold" />
+            </div>
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-fiorini-muted">Phone &amp; Text</p>
+              <p class="mt-0.5 text-base font-semibold text-fiorini-ink group-hover:text-fiorini-gold-deep">
+                {SITE.phoneDisplay}
+              </p>
+            </div>
+          </a>
+
+          <a href={SITE.emailHref} class="flex items-start gap-3.5 group">
+            <div class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center border border-fiorini-border bg-fiorini-white">
+              <ServiceIcons name="mail" class="h-4 w-4 text-fiorini-gold" />
+            </div>
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-fiorini-muted">Email</p>
+              <p class="mt-0.5 text-sm font-semibold text-fiorini-ink group-hover:text-fiorini-gold-deep break-all">
+                {SITE.email}
+              </p>
+            </div>
+          </a>
+
+          <div class="flex items-start gap-3.5">
+            <div class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center border border-fiorini-border bg-fiorini-white">
+              <ServiceIcons name="pin" class="h-4 w-4 text-fiorini-gold" />
+            </div>
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-fiorini-muted">Service Area</p>
+              <p class="mt-0.5 text-sm leading-snug text-fiorini-ink">
+                {SITE.serviceAreaLabel}
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3.5">
+            <div class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center border border-fiorini-border bg-fiorini-white">
+              <ServiceIcons name="clock" class="h-4 w-4 text-fiorini-gold" />
+            </div>
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-fiorini-muted">Availability</p>
+              <p class="mt-0.5 text-sm leading-snug text-fiorini-ink">
+                {SITE.hoursLabel}
+              </p>
+              <p class="mt-0.5 text-xs text-fiorini-muted">{SITE.hoursDetail}</p>
+            </div>
+          </div>
+
+          <a
+            href={SITE.instagramHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-start gap-3.5 group"
+          >
+            <div class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center border border-fiorini-border bg-fiorini-white">
+              <ServiceIcons name="instagram" class="h-4 w-4 text-fiorini-gold" />
+            </div>
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-fiorini-muted">Instagram</p>
+              <p class="mt-0.5 text-sm font-semibold text-fiorini-ink group-hover:text-fiorini-gold-deep">
+                {SITE.instagramHandle}
+              </p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Service Coverage Strip -->
+  <section class="bg-fiorini-white py-14">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-fiorini-gold">
+            Mobile Dispatch Radius
+          </p>
+          <h2 class="mt-1 font-display text-2xl font-medium text-fiorini-ink sm:text-3xl">
+            Cities We Serve Across Los Angeles County
+          </h2>
+        </div>
+        <a href="/service-areas/" class="text-xs font-semibold uppercase tracking-[0.14em] text-fiorini-gold-deep hover:underline">
+          View All Service Areas &rarr;
+        </a>
+      </div>
+
+      <div class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+        {
+          SERVICE_AREAS.map((area) => (
+            <a
+              href={`/service-areas/${area.slug}/`}
+              class="border border-fiorini-border bg-fiorini-cream/50 px-4 py-3 text-center text-xs font-semibold uppercase tracking-wider text-fiorini-ink transition hover:border-fiorini-gold hover:bg-fiorini-cream"
+            >
+              {area.name}
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

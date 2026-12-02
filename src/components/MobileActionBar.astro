@@ -1,0 +1,29 @@
+---
+import { SITE } from '../data/site';
+import ServiceIcons from './ServiceIcons.astro';
+---
+
+<div class="fixed inset-x-0 bottom-0 z-50 border-t border-fiorini-gold/40 bg-fiorini-ink text-fiorini-white shadow-2xl lg:hidden">
+  <div class="grid grid-cols-3 divide-x divide-white/15">
+    <a
+      href={SITE.phoneHref}
+      class="flex items-center justify-center gap-1.5 py-3.5 text-xs font-semibold uppercase tracking-wider text-white transition active:bg-white/10"
+    >
+      <ServiceIcons name="phone" class="h-4 w-4 text-fiorini-gold-light" />
+      <span>Call</span>
+    </a>
+    <a
+      href={SITE.smsHref}
+      class="flex items-center justify-center gap-1.5 py-3.5 text-xs font-semibold uppercase tracking-wider text-white transition active:bg-white/10"
+    >
+      <ServiceIcons name="chat" class="h-4 w-4 text-fiorini-gold-light" />
+      <span>Text</span>
+    </a>
+    <a
+      href="/contact/"
+      class="flex items-center justify-center bg-fiorini-gold py-3.5 text-xs font-semibold uppercase tracking-wider text-fiorini-ink transition active:bg-fiorini-gold-light"
+    >
+      Book Now
+    </a>
+  </div>
+</div>

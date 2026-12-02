@@ -1,0 +1,28 @@
+---
+import { WHY_CHOOSE_PILLARS } from '../data/site';
+import ServiceIcons from './ServiceIcons.astro';
+---
+
+<section class="bg-fiorini-ink py-14 text-fiorini-white sm:py-16">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <h2 class="section-heading-flanked section-heading-flanked-dark font-display text-center text-2xl font-medium uppercase tracking-[0.14em] text-fiorini-white sm:text-3xl">
+      Why Choose Fiorini?
+    </h2>
+
+    <div class="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-white/10">
+      {
+        WHY_CHOOSE_PILLARS.map((pillar) => (
+          <div class="flex flex-col items-center px-4 text-center">
+            <div class="mb-4 flex h-12 w-12 items-center justify-center">
+              <ServiceIcons name={pillar.icon} class="h-9 w-9 text-fiorini-gold-light" />
+            </div>
+            <h3 class="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-fiorini-white">
+              {pillar.title}
+            </h3>
+            <p class="mt-1.5 text-sm text-white/75">{pillar.subtitle}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

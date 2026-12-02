@@ -1,0 +1,298 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ServiceIcons from '../components/ServiceIcons.astro';
+import TrustStrip from '../components/TrustStrip.astro';
+import WhyChooseFiorini from '../components/WhyChooseFiorini.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import BookingForm from '../components/BookingForm.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import {
+  CORE_SERVICES,
+  HOME_FAQS,
+  SERVICE_AREAS,
+  SITE,
+  TESTIMONIALS,
+} from '../data/site';
+
+const featuredAreas = SERVICE_AREAS.filter((area) => area.featured);
+const featuredMid = Math.ceil(featuredAreas.length / 2);
+const leftAreas = featuredAreas.slice(0, featuredMid);
+const rightAreas = featuredAreas.slice(featuredMid);
+---
+
+<BaseLayout
+  title="Fiorini Mobile Notary & Apostille Services | Los Angeles County, CA"
+  description="Trusted mobile notary public, California & Federal apostille service, USCIS certified Spanish-English translation, and NNA-certified loan signing agent in Los Angeles County, CA."
+>
+  <!-- 1. Editorial Split Hero -->
+  <section class="relative overflow-hidden border-b border-fiorini-border bg-fiorini-white">
+    <div class="mx-auto grid max-w-7xl grid-cols-1 items-center lg:grid-cols-12">
+      <div class="relative z-10 px-4 py-14 sm:px-6 sm:py-20 lg:col-span-6 lg:px-8 lg:py-24">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-fiorini-gold">
+          {SITE.tagline}
+        </p>
+        <h1 class="mt-4 font-display text-4xl font-semibold leading-[1.08] text-fiorini-ink sm:text-5xl lg:text-[3.5rem]">
+          Your Documents.<br />
+          Our <span class="text-fiorini-gold">Priority.</span>
+        </h1>
+        <p class="mt-5 max-w-lg text-base leading-relaxed text-fiorini-muted sm:text-lg">
+          Mobile Notary Public, California &amp; Federal Apostille, USCIS Certified Translation (English &amp; Español), and Loan Signing Agent services across Los Angeles County.
+        </p>
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <a
+            href="/contact/"
+            class="inline-flex items-center justify-center bg-fiorini-ink px-7 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-fiorini-white transition hover:bg-fiorini-gold-deep"
+          >
+            Book Mobile Notary Appointment
+          </a>
+          <a
+            href="#services"
+            class="inline-flex items-center justify-center border border-fiorini-gold px-7 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-fiorini-ink transition hover:bg-fiorini-cream"
+          >
+            View Notary &amp; Apostille Services
+          </a>
+        </div>
+      </div>
+
+      <div class="relative h-80 sm:h-[420px] lg:col-span-6 lg:h-[520px]">
+        <img
+          src="/images/hero-notary.jpg"
+          alt="Fiorini Mobile Notary brass hand stamp, embossed notary seal, and black-and-gold fountain pen on official paper"
+          class="h-full w-full object-cover object-center"
+          loading="eager"
+        />
+        <div class="pointer-events-none absolute inset-y-0 left-0 hidden w-28 bg-gradient-to-r from-fiorini-white via-fiorini-white/60 to-transparent lg:block"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Our Services (4-Column Hairline Grid matching Board + SEO Buttons) -->
+  <section id="services" class="border-b border-fiorini-border bg-fiorini-white py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <h2 class="section-heading-flanked font-display text-center text-2xl font-medium uppercase tracking-[0.14em] text-fiorini-ink sm:text-3xl">
+        Our Services
+      </h2>
+
+      <div class="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-fiorini-border">
+        {
+          CORE_SERVICES.map((service) => (
+            <div class="flex flex-col items-center px-6 py-2 text-center">
+              <div class="mb-5 flex h-14 w-14 items-center justify-center">
+                <ServiceIcons name={service.icon} class="h-11 w-11 text-fiorini-gold" />
+              </div>
+              <h3 class="font-sans text-sm font-bold uppercase tracking-[0.12em] text-fiorini-ink">
+                {service.title}
+              </h3>
+              <p class="mt-3 flex-1 text-sm leading-relaxed text-fiorini-muted">
+                {service.summary}
+              </p>
+              <a
+                href={service.href}
+                aria-label={service.ctaAriaLabel}
+                class="mt-5 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-fiorini-ink transition hover:text-fiorini-gold-deep"
+              >
+                <span>{service.ctaLabel}</span>
+                <span class="text-fiorini-gold" aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Local SEO Scope Section (inspired by Rooter-X) -->
+  <section class="bg-fiorini-white py-14 sm:py-16">
+    <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+      <div class="lg:col-span-7">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-fiorini-gold">
+          Mobile Notary Public · Los Angeles County, CA
+        </p>
+        <h2 class="mt-2 font-display text-3xl font-medium text-fiorini-ink">
+          Traveling Notary, Apostille &amp; Bilingual Translation Specialists
+        </h2>
+        <p class="mt-4 text-sm leading-relaxed text-fiorini-muted sm:text-base">
+          Whether you need same-day <a href="/notary-services/trusts-estates-poa/" class="font-semibold text-fiorini-gold-deep underline">living trust &amp; power of attorney notarization</a>, recorder-ready <a href="/notary-services/deeds-real-estate/" class="font-semibold text-fiorini-gold-deep underline">grant &amp; quitclaim deeds</a>, or a compassionate <a href="/notary-services/hospital-senior-signings/" class="font-semibold text-fiorini-gold-deep underline">hospital bedside notary</a>, Fiorini Mobile Notary brings licensed precision directly to your doorstep across Paramount, Long Beach, Downey, Bellflower, Carson, and West Covina.
+        </p>
+        <p class="mt-3 text-sm leading-relaxed text-fiorini-muted sm:text-base">
+          For international paperwork, we also coordinate end-to-end <a href="/apostille-services/california-apostille/" class="font-semibold text-fiorini-gold-deep underline">California Secretary of State apostilles</a>, <a href="/apostille-services/federal-fbi-apostille/" class="font-semibold text-fiorini-gold-deep underline">federal FBI background check apostilles</a>, and <a href="/translation-services/vital-records-diplomas/" class="font-semibold text-fiorini-gold-deep underline">USCIS-accepted English &amp; Spanish certified translations</a>—plus full <a href="/loan-signing-agent/" class="font-semibold text-fiorini-gold-deep underline">NNA-certified loan signing</a> support for escrow and title teams.
+        </p>
+      </div>
+      <div class="grid grid-cols-2 gap-3 lg:col-span-5">
+        <a
+          href="/notary-services/trusts-estates-poa/"
+          class="border border-fiorini-border bg-fiorini-cream/65 p-4 transition hover:border-fiorini-gold"
+        >
+          <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-fiorini-gold-deep">Estate Notary</p>
+          <p class="mt-1 font-display text-base font-medium text-fiorini-ink">Trusts, Wills &amp; POA &rarr;</p>
+        </a>
+        <a
+          href="/notary-services/hospital-senior-signings/"
+          class="border border-fiorini-border bg-fiorini-cream/65 p-4 transition hover:border-fiorini-gold"
+        >
+          <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-fiorini-gold-deep">Urgent Dispatch</p>
+          <p class="mt-1 font-display text-base font-medium text-fiorini-ink">Hospital &amp; Senior Visits &rarr;</p>
+        </a>
+        <a
+          href="/apostille-services/california-apostille/"
+          class="border border-fiorini-border bg-fiorini-cream/65 p-4 transition hover:border-fiorini-gold"
+        >
+          <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-fiorini-gold-deep">Authentication</p>
+          <p class="mt-1 font-display text-base font-medium text-fiorini-ink">CA &amp; FBI Apostilles &rarr;</p>
+        </a>
+        <a
+          href="/translation-services/vital-records-diplomas/"
+          class="border border-fiorini-border bg-fiorini-cream/65 p-4 transition hover:border-fiorini-gold"
+        >
+          <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-fiorini-gold-deep">USCIS Ready</p>
+          <p class="mt-1 font-display text-base font-medium text-fiorini-ink">EN / ES Translations &rarr;</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Credentials & Standards Strip (adapted from Rooter-X) -->
+  <TrustStrip />
+
+  <!-- 5. Why Choose Fiorini (Dark Band matching Board) -->
+  <WhyChooseFiorini />
+
+  <!-- 6. Serving Los Angeles County + Testimonial Split (matching Board) -->
+  <section class="border-b border-fiorini-border bg-fiorini-white py-16 sm:py-20">
+    <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+      <!-- Service Areas Checklist -->
+      <div class="lg:col-span-6">
+        <h2 class="font-display text-2xl font-medium uppercase tracking-wide text-fiorini-ink sm:text-3xl">
+          Serving Los Angeles County <br class="hidden sm:inline" />and Surrounding Areas
+        </h2>
+        <p class="mt-3 text-sm leading-relaxed text-fiorini-muted">
+          We travel directly to your home, workplace, escrow office, hospital, or care facility across LA County. Select a city to view local mobile notary availability.
+        </p>
+
+        <div class="mt-6 grid grid-cols-2 gap-x-8 gap-y-3 sm:grid-cols-3">
+          <ul class="space-y-2.5">
+            {
+              leftAreas.map((area) => (
+                <li>
+                  <a
+                    href={`/service-areas/${area.slug}/`}
+                    class="group flex items-center gap-2 text-sm text-fiorini-ink-soft transition hover:text-fiorini-gold-deep"
+                  >
+                    <svg class="h-3.5 w-3.5 shrink-0 text-fiorini-gold" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <span class="group-hover:underline">{area.name}</span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+          <ul class="space-y-2.5">
+            {
+              rightAreas.map((area) => (
+                <li>
+                  <a
+                    href={`/service-areas/${area.slug}/`}
+                    class="group flex items-center gap-2 text-sm text-fiorini-ink-soft transition hover:text-fiorini-gold-deep"
+                  >
+                    <svg class="h-3.5 w-3.5 shrink-0 text-fiorini-gold" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <span class="group-hover:underline">{area.name}</span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+          <div class="col-span-2 flex items-end sm:col-span-1">
+            <a
+              href="/service-areas/"
+              class="inline-flex items-center gap-2 text-sm font-medium italic text-fiorini-ink transition hover:text-fiorini-gold-deep"
+            >
+              <svg class="h-3.5 w-3.5 shrink-0 text-fiorini-gold" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>&amp; More LA Cities &rarr;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Testimonial Card -->
+      <div class="lg:col-span-6">
+        <div class="border border-fiorini-border bg-fiorini-cream p-8 sm:p-10">
+          <div class="font-display text-5xl leading-none text-fiorini-gold" aria-hidden="true">
+            &ldquo;
+          </div>
+          <blockquote class="mt-2 font-display text-xl italic leading-relaxed text-fiorini-ink sm:text-2xl">
+            &ldquo;{TESTIMONIALS[0].quote}&rdquo;
+          </blockquote>
+          <p class="mt-5 text-sm font-semibold tracking-wide text-fiorini-ink">
+            &mdash; {TESTIMONIALS[0].author}
+          </p>
+        </div>
+
+        <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {
+            TESTIMONIALS.slice(1).map((item) => (
+              <div class="border border-fiorini-border bg-fiorini-white p-5">
+                <p class="font-display text-sm italic leading-relaxed text-fiorini-ink-soft">
+                  &ldquo;{item.quote}&rdquo;
+                </p>
+                <p class="mt-3 text-xs font-semibold uppercase tracking-wider text-fiorini-gold-deep">
+                  &mdash; {item.author} · {item.service}
+                </p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. FAQ Accordion (adapted from Rooter-X) -->
+  <FaqAccordion items={HOME_FAQS} />
+
+  <!-- 8. Quick Contact / Appointment Band -->
+  <section class="border-t border-fiorini-border bg-fiorini-cream py-16 sm:py-20">
+    <div class="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+      <div class="lg:col-span-5">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-fiorini-gold">
+          Direct Scheduling
+        </p>
+        <h2 class="mt-3 font-display text-3xl font-medium text-fiorini-ink sm:text-4xl">
+          Ready to Schedule Your Mobile Signing?
+        </h2>
+        <p class="mt-4 text-sm leading-relaxed text-fiorini-muted sm:text-base">
+          Share your document type, Los Angeles County city, and preferred window. We respond promptly with upfront pricing and exact mobile arrival availability.
+        </p>
+
+        <div class="mt-8 space-y-4 border-t border-fiorini-border pt-6">
+          <a href={SITE.phoneHref} class="flex items-center gap-3 text-sm font-medium text-fiorini-ink hover:text-fiorini-gold-deep">
+            <ServiceIcons name="phone" class="h-5 w-5 text-fiorini-gold" />
+            <span>{SITE.phoneDisplay}</span>
+          </a>
+          <a href={SITE.emailHref} class="flex items-center gap-3 text-sm font-medium text-fiorini-ink hover:text-fiorini-gold-deep">
+            <ServiceIcons name="mail" class="h-5 w-5 text-fiorini-gold" />
+            <span>{SITE.email}</span>
+          </a>
+          <div class="flex items-center gap-3 text-sm text-fiorini-muted">
+            <ServiceIcons name="clock" class="h-5 w-5 text-fiorini-gold" />
+            <span>{SITE.hoursLabel} ({SITE.hoursDetail})</span>
+          </div>
+          <div class="flex items-center gap-3 text-sm text-fiorini-muted">
+            <ServiceIcons name="chat" class="h-5 w-5 text-fiorini-gold" />
+            <span>Bilingual Appointments: {SITE.languages}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="border border-fiorini-border bg-fiorini-white p-6 sm:p-8 lg:col-span-7">
+        <BookingForm />
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Bottom Conversion Banner -->
+  <CtaBanner />
+</BaseLayout>

@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import WhyChooseFiorini from '../../components/WhyChooseFiorini.astro';
+import CtaBanner from '../../components/CtaBanner.astro';
+import { CORE_SERVICES, SERVICE_AREAS } from '../../data/site';
+---
+
+<BaseLayout
+  title="Los Angeles County Service Areas | Fiorini Mobile Notary"
+  description="Mobile Notary, Apostille, Certified Translation, and Loan Signing Agent services across Paramount, Bellflower, Downey, Carson, Long Beach, Compton, Hawaiian Gardens, West Covina, and surrounding LA County cities."
+>
+  <section class="border-b border-fiorini-border bg-fiorini-white py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-fiorini-gold">
+          Mobile Coverage
+        </p>
+        <h1 class="mt-3 font-display text-4xl font-semibold text-fiorini-ink sm:text-5xl">
+          Serving Los Angeles County &amp; Surrounding Areas
+        </h1>
+        <p class="mt-4 text-base leading-relaxed text-fiorini-muted">
+          We bring certified notarization, apostille pickup/handling, bilingual translation coordination, and loan signing directly to your home, office, escrow agency, hospital, or senior living facility.
+        </p>
+      </div>
+
+      <div class="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          SERVICE_AREAS.map((area) => (
+            <a
+              href={`/service-areas/${area.slug}/`}
+              class="group border border-fiorini-border bg-fiorini-cream/45 p-6 transition hover:border-fiorini-gold hover:bg-fiorini-cream"
+            >
+              <div class="flex items-center justify-between">
+                <h2 class="font-display text-2xl font-medium text-fiorini-ink group-hover:text-fiorini-gold-deep">
+                  {area.name}, CA
+                </h2>
+                <span class="text-fiorini-gold transition-transform group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
+              </div>
+              <p class="mt-1 text-xs font-semibold uppercase tracking-[0.14em] text-fiorini-gold-deep">
+                {area.countyRegion}
+              </p>
+              <p class="mt-3 text-sm leading-relaxed text-fiorini-muted">
+                Serving {area.nearbyLandmarks}.
+              </p>
+              <p class="mt-3 text-xs text-fiorini-muted/90">ZIPs: {area.zipCodes}</p>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="border-b border-fiorini-border bg-fiorini-cream py-14">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <h2 class="font-display text-2xl font-medium text-fiorini-ink sm:text-3xl">
+        Services Available in Every City
+      </h2>
+      <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          CORE_SERVICES.map((service) => (
+            <a href={service.href} class="border border-fiorini-border bg-fiorini-white p-5 transition hover:border-fiorini-gold">
+              <h3 class="font-sans text-xs font-bold uppercase tracking-[0.12em] text-fiorini-ink">
+                {service.title}
+              </h3>
+              <p class="mt-2 text-xs leading-relaxed text-fiorini-muted">{service.summary}</p>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <WhyChooseFiorini />
+  <CtaBanner />
+</BaseLayout>

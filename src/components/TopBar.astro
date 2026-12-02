@@ -1,0 +1,33 @@
+---
+import { SITE } from '../data/site';
+import ServiceIcons from './ServiceIcons.astro';
+---
+
+<div class="bg-fiorini-ink text-fiorini-white border-b border-white/10">
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2 sm:px-6 lg:px-8">
+    <div class="flex min-w-0 items-center gap-3 text-xs tracking-wide text-white/80">
+      <span class="hidden sm:inline-block shrink-0 uppercase tracking-[0.14em] text-fiorini-gold-light font-medium">
+        {SITE.languages}
+      </span>
+      <span class="hidden sm:inline text-white/25">|</span>
+      <span class="truncate sm:hidden">Los Angeles County</span>
+      <span class="hidden truncate sm:inline">{SITE.serviceAreaLabel}</span>
+    </div>
+    <div class="flex shrink-0 items-center gap-2.5">
+      <a
+        href={SITE.phoneHref}
+        class="inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border border-fiorini-gold/60 px-3 py-1 text-xs font-medium text-fiorini-white transition hover:border-fiorini-gold-light hover:bg-fiorini-gold/15"
+      >
+        <ServiceIcons name="phone" class="h-3.5 w-3.5 shrink-0 text-fiorini-gold-light" />
+        <span>{SITE.phoneDisplay}</span>
+      </a>
+      <a
+        href={SITE.emailHref}
+        class="hidden sm:inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border border-white/25 px-3 py-1 text-xs font-medium text-white/90 transition hover:border-fiorini-gold-light hover:text-white"
+      >
+        <ServiceIcons name="mail" class="h-3.5 w-3.5 shrink-0 text-fiorini-gold-light" />
+        <span>Email Us</span>
+      </a>
+    </div>
+  </div>
+</div>

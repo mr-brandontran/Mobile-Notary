@@ -1,0 +1,190 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ServiceHero from './ServiceHero.astro';
+import ChecklistGrid from './ChecklistGrid.astro';
+import WhyChooseFiorini from './WhyChooseFiorini.astro';
+import FaqAccordion from './FaqAccordion.astro';
+import CtaBanner from './CtaBanner.astro';
+import { SITE } from '../data/site';
+
+interface SiblingLink {
+  label: string;
+  href: string;
+  description: string;
+}
+
+interface HighlightCard {
+  eyebrow: string;
+  title: string;
+  body: string;
+}
+
+interface Props {
+  seoTitle: string;
+  seoDescription: string;
+  serviceType: string;
+  parentLabel: string;
+  parentHref: string;
+  heroEyebrow: string;
+  heroTitle: string;
+  heroDescription: string;
+  heroImage: string;
+  heroImageAlt: string;
+  checklistHeading: string;
+  checklistItems: string[];
+  primaryCtaLabel: string;
+  primaryCtaHref: string;
+  seoSectionTitle: string;
+  seoParagraphs: string[];
+  highlights: HighlightCard[];
+  siblingHeading: string;
+  siblings: SiblingLink[];
+  faqHeading: string;
+  faqs: { question: string; answer: string }[];
+  bannerHeading: string;
+}
+
+const {
+  seoTitle,
+  seoDescription,
+  serviceType,
+  parentLabel,
+  parentHref,
+  heroEyebrow,
+  heroTitle,
+  heroDescription,
+  heroImage,
+  heroImageAlt,
+  checklistHeading,
+  checklistItems,
+  primaryCtaLabel,
+  primaryCtaHref,
+  seoSectionTitle,
+  seoParagraphs,
+  highlights,
+  siblingHeading,
+  siblings,
+  faqHeading,
+  faqs,
+  bannerHeading,
+} = Astro.props;
+---
+
+<BaseLayout
+  title={seoTitle}
+  description={seoDescription}
+  serviceSchema={{
+    name: heroTitle,
+    serviceType,
+    description: seoDescription,
+  }}
+>
+  <!-- Breadcrumb Bar -->
+  <nav aria-label="Breadcrumb" class="border-b border-fiorini-border bg-fiorini-cream/60 py-2.5">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center gap-2 px-4 text-xs text-fiorini-muted sm:px-6 lg:px-8">
+      <a href="/" class="hover:text-fiorini-ink">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href={parentHref} class="hover:text-fiorini-ink">{parentLabel}</a>
+      <span aria-hidden="true">/</span>
+      <span class="font-semibold text-fiorini-ink">{heroTitle}</span>
+    </div>
+  </nav>
+
+  <ServiceHero
+    eyebrow={heroEyebrow}
+    title={heroTitle}
+    description={heroDescription}
+    image={heroImage}
+    imageAlt={heroImageAlt}
+  />
+
+  <ChecklistGrid
+    heading={checklistHeading}
+    items={checklistItems}
+    ctaLabel={primaryCtaLabel}
+    ctaHref={primaryCtaHref}
+  />
+
+  <!-- SEO Detail & Local Expertise Section -->
+  <section class="border-b border-fiorini-border bg-fiorini-white py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 gap-12 lg:grid-cols-12">
+        <div class="lg:col-span-6">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-fiorini-gold">
+            Los Angeles County Specialists
+          </p>
+          <h2 class="mt-2 font-display text-3xl font-medium text-fiorini-ink">
+            {seoSectionTitle}
+          </h2>
+          <div class="mt-5 space-y-4 text-base leading-relaxed text-fiorini-muted">
+            {seoParagraphs.map((paragraph) => <p>{paragraph}</p>)}
+          </div>
+          <div class="mt-7 flex flex-wrap gap-3">
+            <a
+              href={primaryCtaHref}
+              class="inline-flex items-center justify-center bg-fiorini-ink px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-fiorini-white transition hover:bg-fiorini-gold-deep"
+            >
+              {primaryCtaLabel}
+            </a>
+            <a
+              href={SITE.phoneHref}
+              class="inline-flex items-center justify-center border border-fiorini-gold px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-fiorini-ink transition hover:bg-fiorini-cream"
+            >
+              Call {SITE.phoneDisplay}
+            </a>
+          </div>
+        </div>
+
+        <div class="space-y-4 lg:col-span-6">
+          {
+            highlights.map((card) => (
+              <div class="border border-fiorini-border bg-fiorini-cream/55 p-6">
+                <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-fiorini-gold-deep">
+                  {card.eyebrow}
+                </p>
+                <h3 class="mt-1.5 font-display text-xl font-medium text-fiorini-ink">
+                  {card.title}
+                </h3>
+                <p class="mt-2 text-sm leading-relaxed text-fiorini-muted">{card.body}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <!-- Sibling Sub-Services Navigation Buttons -->
+      <div class="mt-14 border-t border-fiorini-border pt-10">
+        <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+          <h2 class="font-display text-2xl font-medium text-fiorini-ink">{siblingHeading}</h2>
+          <a href={parentHref} class="text-xs font-semibold uppercase tracking-[0.14em] text-fiorini-gold-deep hover:underline">
+            View All {parentLabel} &rarr;
+          </a>
+        </div>
+        <div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+          {
+            siblings.map((item) => (
+              <a
+                href={item.href}
+                class="group flex flex-col justify-between border border-fiorini-border bg-fiorini-white p-5 transition hover:border-fiorini-gold hover:bg-fiorini-cream/50"
+              >
+                <div>
+                  <h3 class="font-sans text-xs font-bold uppercase tracking-[0.12em] text-fiorini-ink group-hover:text-fiorini-gold-deep">
+                    {item.label}
+                  </h3>
+                  <p class="mt-2 text-xs leading-relaxed text-fiorini-muted">{item.description}</p>
+                </div>
+                <span class="mt-4 inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-fiorini-gold-deep">
+                  Explore Service <span aria-hidden="true">&rarr;</span>
+                </span>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <WhyChooseFiorini />
+  <FaqAccordion items={faqs} heading={faqHeading} />
+  <CtaBanner heading={bannerHeading} />
+</BaseLayout>

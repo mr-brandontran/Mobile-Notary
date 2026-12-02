@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title="Privacy Policy | Fiorini Mobile Notary & Apostille Services"
+  description="Privacy Policy for Fiorini Mobile Notary & Apostille Services."
+>
+  <section class="bg-fiorini-white py-16 sm:py-20">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-fiorini-gold">Legal</p>
+      <h1 class="mt-2 font-display text-4xl font-semibold text-fiorini-ink">Privacy Policy</h1>
+      <div class="mt-8 space-y-5 text-sm leading-relaxed text-fiorini-muted">
+        <p>
+          {SITE.name} respects the privacy and confidentiality of every client. Information submitted through our contact form, email, or phone scheduling—including your name, contact details, appointment location, and document category—is used strictly to respond to your inquiry and coordinate requested notary, apostille, translation, or loan signing services.
+        </p>
+        <p>
+          We do not sell, rent, or trade your personal information with third parties. Documents entrusted to us for certified translation or apostille handling are processed confidentially and retained only as needed to complete your order or fulfill applicable California legal recordkeeping obligations.
+        </p>
+        <p>
+          Questions about this policy may be directed to{' '}
+          <a href={SITE.emailHref} class="text-fiorini-gold-deep underline">{SITE.email}</a> or{' '}
+          <a href={SITE.phoneHref} class="text-fiorini-gold-deep underline">{SITE.phoneDisplay}</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

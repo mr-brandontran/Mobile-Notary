@@ -1,0 +1,213 @@
+---
+import { NAV_ITEMS, SITE } from '../data/site';
+
+interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = '/' } = Astro.props;
+
+function isActive(href: string, current: string) {
+  if (href === '/') return current === '/';
+  return current.startsWith(href);
+}
+---
+
+<header class="sticky top-0 z-40 border-b border-fiorini-border bg-fiorini-white/95 backdrop-blur-md">
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+    <!-- Brand Logo -->
+    <a href="/" class="flex shrink-0 items-center" aria-label={SITE.name}>
+      <img
+        src="/images/fiorini-logo-light.png"
+        alt={SITE.name}
+        class="h-14 w-auto object-contain sm:h-16"
+        width="180"
+        height="165"
+      />
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav class="hidden items-center gap-5 lg:flex xl:gap-6" aria-label="Main Navigation">
+      {
+        NAV_ITEMS.map((item, idx) => {
+          const active = isActive(item.href, currentPath);
+          return item.children ? (
+            <div class="group relative" data-dropdown>
+              <div class="flex items-center">
+                <a
+                  href={item.href}
+                  class:list={[
+                    'inline-flex items-center py-2 text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors whitespace-nowrap',
+                    active
+                      ? 'border-b-2 border-fiorini-gold text-fiorini-ink'
+                      : 'text-fiorini-ink-soft hover:text-fiorini-gold-deep',
+                  ]}
+                >
+                  {item.label}
+                </a>
+                <button
+                  type="button"
+                  class="ml-1 inline-flex h-6 w-5 items-center justify-center text-fiorini-gold transition hover:text-fiorini-ink"
+                  aria-label={`Toggle ${item.label} submenu`}
+                  aria-expanded="false"
+                  aria-controls={`nav-dropdown-${idx}`}
+                  data-dropdown-toggle
+                >
+                  <svg class="h-3 w-3 transition-transform duration-150" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" data-dropdown-chevron>
+                    <path d="M2.5 4.5L6 8l3.5-3.5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </div>
+              <div
+                id={`nav-dropdown-${idx}`}
+                class="invisible absolute left-0 top-full z-50 w-80 translate-y-1 border border-fiorini-border bg-fiorini-white p-2 opacity-0 shadow-xl transition-all duration-150 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100"
+                data-dropdown-menu
+              >
+                {item.children.map((child) => {
+                  const childActive = currentPath === child.href;
+                  return (
+                    <a
+                      href={child.href}
+                      class:list={[
+                        'block border-l-2 px-3.5 py-2.5 transition-colors hover:border-fiorini-gold hover:bg-fiorini-cream',
+                        childActive ? 'border-fiorini-gold bg-fiorini-cream/70' : 'border-transparent',
+                      ]}
+                    >
+                      <div class="text-xs font-semibold tracking-wide text-fiorini-ink">{child.label}</div>
+                      {child.description && (
+                        <div class="mt-0.5 text-[11px] leading-snug text-fiorini-muted">{child.description}</div>
+                      )}
+                    </a>
+                  );
+                })}
+              </div>
+            </div>
+          ) : (
+            <a
+              href={item.href}
+              class:list={[
+                'py-2 text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors whitespace-nowrap',
+                active
+                  ? 'border-b-2 border-fiorini-gold text-fiorini-ink'
+                  : 'text-fiorini-ink-soft hover:text-fiorini-gold-deep',
+              ]}
+            >
+              {item.label}
+            </a>
+          );
+        })
+      }
+    </nav>
+
+    <!-- Primary Header CTA + Mobile Toggle -->
+    <div class="flex items-center gap-3">
+      <a
+        href="/contact/"
+        class="hidden sm:inline-flex items-center justify-center bg-fiorini-ink px-5 py-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-fiorini-white transition hover:bg-fiorini-gold-deep whitespace-nowrap"
+      >
+        Book Mobile Notary
+      </a>
+
+      <button
+        id="mobile-menu-toggle"
+        type="button"
+        class="inline-flex h-10 w-10 items-center justify-center border border-fiorini-border text-fiorini-ink lg:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+        aria-label="Toggle navigation menu"
+      >
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-drawer" class="hidden border-t border-fiorini-border bg-fiorini-white lg:hidden">
+    <div class="mx-auto max-w-7xl space-y-1 px-4 py-4 sm:px-6">
+      {
+        NAV_ITEMS.map((item) => (
+          <div class="border-b border-fiorini-border/60 pb-2 last:border-b-0">
+            <a
+              href={item.href}
+              class:list={[
+                'block py-2 text-xs font-semibold uppercase tracking-[0.14em]',
+                isActive(item.href, currentPath) ? 'text-fiorini-gold-deep' : 'text-fiorini-ink',
+              ]}
+            >
+              {item.label}
+            </a>
+            {item.children && (
+              <div class="ml-3 space-y-1 border-l border-fiorini-border pl-3 pb-1">
+                {item.children.map((child) => (
+                  <a href={child.href} class="block py-1 text-xs text-fiorini-muted hover:text-fiorini-ink">
+                    {child.label}
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
+        ))
+      }
+      <div class="pt-3">
+        <a
+          href="/contact/"
+          class="block w-full bg-fiorini-ink px-5 py-3 text-center text-xs font-semibold uppercase tracking-[0.14em] text-fiorini-white"
+        >
+          Book Mobile Notary Appointment
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  const toggle = document.getElementById('mobile-menu-toggle');
+  const drawer = document.getElementById('mobile-drawer');
+  toggle?.addEventListener('click', () => {
+    const expanded = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!expanded));
+    drawer?.classList.toggle('hidden');
+  });
+
+  const dropdowns = document.querySelectorAll('[data-dropdown]');
+  const closeAllDropdowns = (except?: Element | null) => {
+    dropdowns.forEach((dd) => {
+      if (dd === except) return;
+      const btn = dd.querySelector('[data-dropdown-toggle]');
+      const menu = dd.querySelector('[data-dropdown-menu]');
+      const chev = dd.querySelector('[data-dropdown-chevron]');
+      btn?.setAttribute('aria-expanded', 'false');
+      menu?.classList.remove('!visible', '!opacity-100', '!translate-y-0');
+      chev?.classList.remove('rotate-180');
+    });
+  };
+
+  dropdowns.forEach((dd) => {
+    const btn = dd.querySelector('[data-dropdown-toggle]');
+    const menu = dd.querySelector('[data-dropdown-menu]');
+    const chev = dd.querySelector('[data-dropdown-chevron]');
+    btn?.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const isOpen = btn.getAttribute('aria-expanded') === 'true';
+      closeAllDropdowns(isOpen ? null : dd);
+      btn.setAttribute('aria-expanded', String(!isOpen));
+      menu?.classList.toggle('!visible', !isOpen);
+      menu?.classList.toggle('!opacity-100', !isOpen);
+      menu?.classList.toggle('!translate-y-0', !isOpen);
+      chev?.classList.toggle('rotate-180', !isOpen);
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!(e.target instanceof Element) || !e.target.closest('[data-dropdown]')) {
+      closeAllDropdowns();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeAllDropdowns();
+  });
+</script>

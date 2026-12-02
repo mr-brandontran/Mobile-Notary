@@ -1,0 +1,128 @@
+---
+import { CORE_SERVICES, NAV_ITEMS, SITE } from '../data/site';
+import ServiceIcons from './ServiceIcons.astro';
+---
+
+<footer class="bg-fiorini-ink text-fiorini-white pb-20 lg:pb-0">
+  <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
+      <!-- Brand Column -->
+      <div class="space-y-4">
+        <a href="/" class="inline-block" aria-label={SITE.name}>
+          <img
+            src="/images/fiorini-logo-dark.png"
+            alt={SITE.name}
+            class="h-20 w-auto object-contain"
+            width="200"
+            height="183"
+          />
+        </a>
+        <p class="text-xs leading-relaxed text-white/70">
+          Mobile Notary, California &amp; Federal Apostille, Certified Translation, and Loan Signing Agent services across Los Angeles County.
+        </p>
+        <div class="inline-flex items-center gap-2 border border-fiorini-gold/40 bg-white/5 px-3 py-1.5 text-[11px] uppercase tracking-[0.12em] text-fiorini-gold-light">
+          <span>CA Commissioned · NNA Certified · Bonded &amp; Insured</span>
+        </div>
+      </div>
+
+      <!-- Navigation Column -->
+      <div>
+        <h3 class="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-fiorini-gold-light">
+          Navigation
+        </h3>
+        <ul class="mt-4 space-y-2.5 text-sm text-white/80">
+          {
+            NAV_ITEMS.map((item) => (
+              <li>
+                <a href={item.href} class="transition-colors hover:text-fiorini-gold-light">
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+          <li>
+            <a href="/service-areas/" class="transition-colors hover:text-fiorini-gold-light">
+              Service Areas
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Services Column -->
+      <div>
+        <h3 class="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-fiorini-gold-light">
+          Our Services
+        </h3>
+        <ul class="mt-4 space-y-2.5 text-sm text-white/80">
+          {
+            CORE_SERVICES.map((service) => (
+              <li>
+                <a href={service.href} class="transition-colors hover:text-fiorini-gold-light">
+                  {service.title}
+                </a>
+              </li>
+            ))
+          }
+          <li>
+            <a href="/contact/?service=Apostille+Services" class="transition-colors hover:text-fiorini-gold-light">
+              Request Apostille Quote
+            </a>
+          </li>
+          <li>
+            <a href="/contact/?service=Loan+Signing+Agent" class="transition-colors hover:text-fiorini-gold-light">
+              Schedule Loan Signing
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Contact Column -->
+      <div>
+        <h3 class="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-fiorini-gold-light">
+          Contact Info
+        </h3>
+        <ul class="mt-4 space-y-3.5 text-sm text-white/85">
+          <li>
+            <a href={SITE.phoneHref} class="flex items-start gap-3 transition-colors hover:text-fiorini-gold-light">
+              <ServiceIcons name="phone" class="mt-0.5 h-4 w-4 shrink-0 text-fiorini-gold-light" />
+              <span>{SITE.phoneDisplay}</span>
+            </a>
+          </li>
+          <li>
+            <a href={SITE.emailHref} class="flex items-start gap-3 transition-colors hover:text-fiorini-gold-light">
+              <ServiceIcons name="mail" class="mt-0.5 h-4 w-4 shrink-0 text-fiorini-gold-light" />
+              <span>{SITE.email}</span>
+            </a>
+          </li>
+          <li class="flex items-start gap-3">
+            <ServiceIcons name="pin" class="mt-0.5 h-4 w-4 shrink-0 text-fiorini-gold-light" />
+            <span>{SITE.serviceAreaLabel}</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <ServiceIcons name="clock" class="mt-0.5 h-4 w-4 shrink-0 text-fiorini-gold-light" />
+            <span>{SITE.hoursLabel} · {SITE.languages}</span>
+          </li>
+          <li>
+            <a
+              href={SITE.instagramHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-start gap-3 transition-colors hover:text-fiorini-gold-light"
+            >
+              <ServiceIcons name="instagram" class="mt-0.5 h-4 w-4 shrink-0 text-fiorini-gold-light" />
+              <span>{SITE.instagramHandle}</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-white/60 sm:flex-row">
+      <p>&copy; {new Date().getFullYear()} {SITE.name}. All rights reserved.</p>
+      <div class="flex items-center gap-6">
+        <a href="/privacy-policy/" class="transition-colors hover:text-white">Privacy Policy</a>
+        <a href="/terms-conditions/" class="transition-colors hover:text-white">Terms &amp; Conditions</a>
+      </div>
+    </div>
+  </div>
+</footer>

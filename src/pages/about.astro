@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TrustStrip from '../components/TrustStrip.astro';
+import WhyChooseFiorini from '../components/WhyChooseFiorini.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title="About Fiorini Mobile Notary & Apostille Services | Los Angeles County"
+  description="Learn about Fiorini Mobile Notary & Apostille Services—commissioned, NNA-certified, bonded, insured, and bilingual (English & Español) mobile notary services across Los Angeles County."
+>
+  <section class="border-b border-fiorini-border bg-fiorini-white py-16 sm:py-20">
+    <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+      <div class="lg:col-span-6">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-fiorini-gold">
+          About Our Practice
+        </p>
+        <h1 class="mt-3 font-display text-4xl font-semibold text-fiorini-ink sm:text-5xl">
+          Dedicated Care for Every Signature &amp; Seal
+        </h1>
+        <p class="mt-5 text-base leading-relaxed text-fiorini-muted">
+          Fiorini Mobile Notary &amp; Apostille Services was built around a simple standard: critical personal, legal, and real estate documents deserve unhurried accuracy, punctual arrival, and respectful communication.
+        </p>
+        <p class="mt-4 text-base leading-relaxed text-fiorini-muted">
+          Serving families, seniors, attorneys, escrow officers, and small businesses throughout Los Angeles County, we bring professional notarization, California &amp; federal apostille handling, certified translations, and loan signing expertise directly to your door—seven days a week in both <strong>English and Español</strong>.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-4">
+          <a
+            href="/contact/"
+            class="inline-flex items-center justify-center bg-fiorini-ink px-7 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-fiorini-white transition hover:bg-fiorini-gold-deep"
+          >
+            Schedule an Appointment
+          </a>
+          <a
+            href={SITE.phoneHref}
+            class="inline-flex items-center justify-center border border-fiorini-gold px-7 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-fiorini-ink transition hover:bg-fiorini-cream"
+          >
+            Call {SITE.phoneDisplay}
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6">
+        <div class="border border-fiorini-border bg-fiorini-cream p-3">
+          <img
+            src="/images/hero-notary.jpg"
+            alt="Fiorini Mobile Notary brass seal and fountain pen"
+            class="h-80 w-full object-cover sm:h-96"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <TrustStrip />
+
+  <section class="bg-fiorini-white py-16">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <div class="border border-fiorini-border bg-fiorini-cream/60 p-8 sm:p-10">
+        <h2 class="font-display text-2xl font-medium text-fiorini-ink">
+          Who We Serve Across Los Angeles County
+        </h2>
+        <div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
+          <div>
+            <h3 class="font-sans text-xs font-semibold uppercase tracking-[0.15em] text-fiorini-gold-deep">
+              Individuals &amp; Families
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-fiorini-muted">
+              Living trusts, powers of attorney, minor travel consent forms, vital records apostilles, and certified translations—handled calmly at your kitchen table or care facility.
+            </p>
+          </div>
+          <div>
+            <h3 class="font-sans text-xs font-semibold uppercase tracking-[0.15em] text-fiorini-gold-deep">
+              Title, Escrow &amp; Businesses
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-fiorini-muted">
+              Dependable loan signing representation, corporate resolutions, commercial affidavits, and international business document authentication with same-day coordination.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <WhyChooseFiorini />
+  <CtaBanner />
+</BaseLayout>

@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title="Terms & Conditions | Fiorini Mobile Notary & Apostille Services"
+  description="Terms and Conditions and California Notary Public disclosures for Fiorini Mobile Notary & Apostille Services."
+>
+  <section class="bg-fiorini-white py-16 sm:py-20">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-fiorini-gold">Legal</p>
+      <h1 class="mt-2 font-display text-4xl font-semibold text-fiorini-ink">Terms &amp; Conditions</h1>
+      <div class="mt-8 space-y-5 text-sm leading-relaxed text-fiorini-muted">
+        <p class="border border-fiorini-border bg-fiorini-cream p-4 text-fiorini-ink">
+          <strong>California Notary Public Disclosure:</strong> A California Notary Public is not an attorney licensed to practice law in this state and may not give legal advice or accept fees for legal advice.
+        </p>
+        <p>
+          All notarial acts performed by {SITE.name} require the physical presence of each signer and valid, unexpired identification compliant with California Civil Code §1185. Travel fees for mobile appointments are agreed upon prior to dispatch and remain distinct from statutory notarization fees.
+        </p>
+        <p>
+          Apostille and certified translation turnaround estimates depend on document readiness and government processing schedules (California Secretary of State or U.S. Department of State). For scheduling changes or cancellations, please contact{' '}
+          <a href={SITE.phoneHref} class="text-fiorini-gold-deep underline">{SITE.phoneDisplay}</a> as early as possible.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

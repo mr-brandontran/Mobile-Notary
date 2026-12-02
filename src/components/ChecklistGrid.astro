@@ -1,0 +1,63 @@
+---
+interface Props {
+  items: string[];
+  ctaLabel: string;
+  ctaHref: string;
+  heading?: string;
+}
+
+const { items, ctaLabel, ctaHref, heading } = Astro.props;
+const midpoint = Math.ceil(items.length / 2);
+const leftItems = items.slice(0, midpoint);
+const rightItems = items.slice(midpoint);
+---
+
+<section id="documents" class="border-b border-fiorini-border bg-fiorini-cream py-12 sm:py-16">
+  <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+    {
+      heading && (
+        <h2 class="mb-8 text-center font-display text-2xl font-medium uppercase tracking-wider text-fiorini-ink sm:text-3xl">
+          {heading}
+        </h2>
+      )
+    }
+
+    <div class="border border-fiorini-border bg-fiorini-white/80 p-6 sm:p-10">
+      <div class="grid grid-cols-1 gap-x-12 gap-y-4 sm:grid-cols-2">
+        <ul class="space-y-4">
+          {
+            leftItems.map((item) => (
+              <li class="flex items-start gap-3 text-base text-fiorini-ink-soft">
+                <svg class="mt-1 h-4 w-4 shrink-0 text-fiorini-gold" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>{item}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <ul class="space-y-4">
+          {
+            rightItems.map((item) => (
+              <li class="flex items-start gap-3 text-base text-fiorini-ink-soft">
+                <svg class="mt-1 h-4 w-4 shrink-0 text-fiorini-gold" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>{item}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-8 text-center">
+      <a
+        href={ctaHref}
+        class="inline-flex min-w-[260px] items-center justify-center bg-fiorini-ink px-8 py-4 text-xs font-semibold uppercase tracking-[0.18em] text-fiorini-white transition hover:bg-fiorini-gold-deep"
+      >
+        {ctaLabel}
+      </a>
+    </div>
+  </div>
+</section>

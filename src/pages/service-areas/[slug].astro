@@ -1,0 +1,115 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TrustStrip from '../../components/TrustStrip.astro';
+import WhyChooseFiorini from '../../components/WhyChooseFiorini.astro';
+import CtaBanner from '../../components/CtaBanner.astro';
+import { CORE_SERVICES, SERVICE_AREAS, SITE, type CityArea } from '../../data/site';
+
+export function getStaticPaths() {
+  return SERVICE_AREAS.map((area) => ({
+    params: { slug: area.slug },
+    props: { area },
+  }));
+}
+
+interface Props {
+  area: CityArea;
+}
+
+const { area } = Astro.props;
+const nearbyAreas = SERVICE_AREAS.filter((item) => item.slug !== area.slug).slice(0, 6);
+---
+
+<BaseLayout
+  title={`Mobile Notary in ${area.name}, CA | Fiorini Mobile Notary & Apostille`}
+  description={`Licensed, bilingual mobile notary, California apostille, certified translation, and loan signing agent services in ${area.name}, CA (${area.zipCodes}). Call ${SITE.phoneDisplay}.`}
+>
+  <section class="border-b border-fiorini-border bg-fiorini-white py-16 sm:py-20">
+    <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+      <div class="lg:col-span-7">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-fiorini-gold">
+          {area.countyRegion} · ZIP {area.zipCodes}
+        </p>
+        <h1 class="mt-3 font-display text-4xl font-semibold text-fiorini-ink sm:text-5xl">
+          Mobile Notary &amp; Apostille Services in <span class="text-fiorini-gold">{area.name}, CA</span>
+        </h1>
+        <p class="mt-5 text-base leading-relaxed text-fiorini-muted">
+          Fiorini Mobile Notary brings prompt, confidential document notarization, apostille handling, certified English &amp; Spanish translations, and loan signing services directly to clients throughout {area.name}—including {area.nearbyLandmarks}.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-4">
+          <a
+            href="/contact/"
+            class="inline-flex items-center justify-center bg-fiorini-ink px-7 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-fiorini-white transition hover:bg-fiorini-gold-deep"
+          >
+            Book in {area.name}
+          </a>
+          <a
+            href={SITE.phoneHref}
+            class="inline-flex items-center justify-center border border-fiorini-gold px-7 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-fiorini-ink transition hover:bg-fiorini-cream"
+          >
+            Call {SITE.phoneDisplay}
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="border border-fiorini-border bg-fiorini-cream p-3">
+          <img
+            src="/images/service-notary.jpg"
+            alt={`Mobile notary service in ${area.name}, CA`}
+            class="h-72 w-full object-cover sm:h-80"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <TrustStrip />
+
+  <section class="border-b border-fiorini-border bg-fiorini-white py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <h2 class="font-display text-3xl font-medium text-fiorini-ink">
+        Available Services in {area.name}
+      </h2>
+      <div class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          CORE_SERVICES.map((service) => (
+            <a
+              href={service.href}
+              class="border border-fiorini-border bg-fiorini-cream/40 p-6 transition hover:border-fiorini-gold hover:bg-fiorini-cream"
+            >
+              <h3 class="font-sans text-xs font-bold uppercase tracking-[0.14em] text-fiorini-ink">
+                {service.title}
+              </h3>
+              <p class="mt-3 text-sm leading-relaxed text-fiorini-muted">{service.summary}</p>
+              <span class="mt-4 inline-block text-xs font-semibold uppercase tracking-wider text-fiorini-gold-deep">
+                Learn More &rarr;
+              </span>
+            </a>
+          ))
+        }
+      </div>
+
+      <div class="mt-14 border-t border-fiorini-border pt-10">
+        <h3 class="font-display text-2xl font-medium text-fiorini-ink">
+          Nearby Los Angeles County Cities
+        </h3>
+        <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-6">
+          {
+            nearbyAreas.map((other) => (
+              <a
+                href={`/service-areas/${other.slug}/`}
+                class="border border-fiorini-border bg-fiorini-cream/50 px-4 py-3 text-center text-xs font-semibold uppercase tracking-wider text-fiorini-ink transition hover:border-fiorini-gold"
+              >
+                {other.name}
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <WhyChooseFiorini />
+  <CtaBanner heading={`Need a Mobile Notary in ${area.name}?`} />
+</BaseLayout>

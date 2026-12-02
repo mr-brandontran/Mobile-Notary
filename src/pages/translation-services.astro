@@ -1,0 +1,143 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ServiceHero from '../components/ServiceHero.astro';
+import ChecklistGrid from '../components/ChecklistGrid.astro';
+import WhyChooseFiorini from '../components/WhyChooseFiorini.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+
+const translationDocuments = [
+  'Birth Certificates (Actas de Nacimiento)',
+  'Marriage & Divorce Certificates',
+  'Diplomas & Academic Transcripts',
+  'Legal & Immigration Documents',
+  'Sworn Affidavits & Official Letters',
+  'Contracts & Commercial Agreements',
+  'And More Official Records',
+];
+
+const translationTracks = [
+  {
+    eyebrow: 'Immigration & Education',
+    title: 'USCIS Birth, Marriage & Diploma Translations',
+    description:
+      'USCIS-compliant English ↔ Español certified translations with mirrored layouts and signed Certificate of Translation Accuracy for vital records and academic transcripts.',
+    href: '/translation-services/vital-records-diplomas/',
+    buttonLabel: 'Explore Vital & Diploma Translations',
+  },
+  {
+    eyebrow: 'Courts & Commercial',
+    title: 'Certified Legal, Affidavit & Business Translations',
+    description:
+      'Confidential bilingual translation for contracts, powers of attorney, court judgments, corporate bylaws, and immigration declarations with optional notarization.',
+    href: '/translation-services/legal-business-documents/',
+    buttonLabel: 'Explore Legal & Business Translations',
+  },
+];
+
+const faqs = [
+  {
+    question: 'Are your Spanish-to-English certified translations accepted by USCIS?',
+    answer: 'Yes. Every certified translation includes a signed Certificate of Translation Accuracy attesting that the translation is complete and accurate and that the translator is competent to translate between English and Spanish, meeting USCIS rules.',
+  },
+  {
+    question: 'Do I need both a certified translation and a notarization or apostille?',
+    answer: 'Depending on the agency or country receiving your documents, you may only need a signed certified translation—or you may also need a notarized translator affidavit and California apostille. We confirm what is required and handle everything together.',
+  },
+  {
+    question: 'How do I send my documents for a fast certified translation quote?',
+    answer: 'Request a quote through our Contact page or email clear photos/PDF scans to info@fiorinimobile.com. We review page count and formatting and send back a clear flat-rate quote and turnaround timeline.',
+  },
+];
+---
+
+<BaseLayout
+  title="USCIS Certified Translation Services (English & Español) | Fiorini Mobile Notary"
+  description="Certified Spanish-to-English and English-to-Spanish document translations accepted by USCIS, courts, universities, and government agencies in Los Angeles County."
+  serviceSchema={{
+    name: 'Certified Translation Services (English & Español)',
+    serviceType: 'Certified Document Translation',
+    description: 'USCIS-accepted certified English and Spanish translations for vital records, diplomas, legal filings, and contracts.',
+  }}
+>
+  <ServiceHero
+    eyebrow="USCIS Accepted · English & Español · Traducción Certificada"
+    title="Translation Services"
+    description="Certified English and Spanish translations accepted by USCIS, courts, universities, and government institutions."
+    image="/images/service-translation.jpg"
+    imageAlt="Certified bilingual English and Spanish translation document with black-and-gold fountain pen"
+  />
+
+  <ChecklistGrid
+    heading="Official Documents We Translate & Certify"
+    items={translationDocuments}
+    ctaLabel="Request a Certified Translation Quote"
+    ctaHref="/contact/?service=Translation+Services"
+  />
+
+  <!-- Dedicated Translation Subpage Cards -->
+  <section class="border-b border-fiorini-border bg-fiorini-white py-16">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-fiorini-gold">
+          Specialized Document Certification
+        </p>
+        <h2 class="mt-2 font-display text-3xl font-medium text-fiorini-ink">
+          Choose Your Certified Translation Category
+        </h2>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2">
+        {
+          translationTracks.map((track) => (
+            <div class="flex flex-col justify-between border border-fiorini-border bg-fiorini-cream/55 p-8">
+              <div>
+                <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-fiorini-gold-deep">
+                  {track.eyebrow}
+                </p>
+                <h3 class="mt-2 font-display text-2xl font-medium text-fiorini-ink">
+                  {track.title}
+                </h3>
+                <p class="mt-3 text-sm leading-relaxed text-fiorini-muted">{track.description}</p>
+              </div>
+              <a
+                href={track.href}
+                class="mt-6 inline-flex items-center justify-center bg-fiorini-ink px-6 py-3.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-fiorini-white transition hover:bg-fiorini-gold-deep"
+              >
+                {track.buttonLabel} &rarr;
+              </a>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3">
+        <div class="border border-fiorini-border p-7">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-fiorini-gold">01 · Immigration &amp; Vital</p>
+          <h3 class="mt-2 font-display text-xl font-medium text-fiorini-ink">USCIS-Ready Formatting</h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-fiorini-muted">
+            Mirrored page layouts with stamps, seals, and marginal notes accurately translated and accompanied by a signed Certification of Accuracy.
+          </p>
+        </div>
+        <div class="border border-fiorini-border p-7">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-fiorini-gold">02 · Combined Service</p>
+          <h3 class="mt-2 font-display text-xl font-medium text-fiorini-ink">Notary &amp; Apostille Ready</h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-fiorini-muted">
+            Need the translator affidavit notarized or apostilled for use abroad? We coordinate certification, notarization, and apostille together.
+          </p>
+        </div>
+        <div class="border border-fiorini-border p-7">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-fiorini-gold">03 · Confidentiality</p>
+          <h3 class="mt-2 font-display text-xl font-medium text-fiorini-ink">Strict Document Privacy</h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-fiorini-muted">
+            Sensitive legal, financial, and family records are handled confidentially with digital PDF delivery and optional hard-copy pickup or mail.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <WhyChooseFiorini />
+  <FaqAccordion items={faqs} heading="Translation Service FAQs" />
+  <CtaBanner heading="Have Documents Ready for Certified Translation?" />
+</BaseLayout>

@@ -1,0 +1,46 @@
+---
+import { SITE } from '../data/site';
+import ServiceIcons from './ServiceIcons.astro';
+
+interface Props {
+  heading?: string;
+  subtitle?: string;
+}
+
+const {
+  heading = 'Need a Mobile Notary Today?',
+  subtitle = 'By appointment 7 days a week across Los Angeles County—evenings and weekends available in English & Español.',
+} = Astro.props;
+---
+
+<section class="bg-fiorini-ink py-12 text-fiorini-white">
+  <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 sm:px-6 lg:flex-row lg:items-center lg:px-8">
+    <div>
+      <div class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-fiorini-gold-light">
+        <span class="relative flex h-2 w-2">
+          <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-fiorini-gold-light opacity-75"></span>
+          <span class="relative inline-flex h-2 w-2 rounded-full bg-fiorini-gold"></span>
+        </span>
+        <span>{SITE.hoursLabel}</span>
+      </div>
+      <h2 class="mt-2 font-display text-2xl font-medium text-white sm:text-3xl">{heading}</h2>
+      <p class="mt-2 max-w-2xl text-sm text-white/75">{subtitle}</p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-3">
+      <a
+        href={SITE.phoneHref}
+        class="inline-flex items-center gap-2 bg-fiorini-gold px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-fiorini-ink transition hover:bg-fiorini-gold-light"
+      >
+        <ServiceIcons name="phone" class="h-4 w-4" />
+        <span>Call {SITE.phoneDisplay}</span>
+      </a>
+      <a
+        href="/contact/"
+        class="inline-flex items-center justify-center border border-white/30 px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-white transition hover:border-fiorini-gold-light hover:text-fiorini-gold-light"
+      >
+        Book Online
+      </a>
+    </div>
+  </div>
+</section>
