@@ -7,12 +7,59 @@ import FaqAccordion from '../components/FaqAccordion.astro';
 import BookingForm from '../components/BookingForm.astro';
 import CtaBanner from '../components/CtaBanner.astro';
 import {
-  CORE_SERVICES,
   HOME_FAQS,
   SERVICE_AREAS,
   SITE,
   TESTIMONIALS,
 } from '../data/site';
+
+const HOME_SERVICE_CARDS = [
+  {
+    title: 'Mobile Notary',
+    href: '/notary-services/',
+    icon: 'notary' as const,
+    summary:
+      'On-demand mobile notary services in Los Angeles County for trusts, powers of attorney, deeds, and hospital signings.',
+    ctaLabel: 'Explore Notary',
+    ctaAriaLabel: 'Explore Mobile Notary Services in Los Angeles County',
+  },
+  {
+    title: 'Apostille Services',
+    href: '/apostille-services/',
+    icon: 'apostille' as const,
+    summary:
+      'Expedited California Secretary of State and federal U.S. Department of State apostille authentication from start to finish.',
+    ctaLabel: 'Explore Apostilles',
+    ctaAriaLabel: 'Explore California and Federal Apostille Services',
+  },
+  {
+    title: 'Certified Translations',
+    href: '/translation-services/',
+    icon: 'translation' as const,
+    summary:
+      'USCIS-accepted certified English and Spanish translations for vital records, diplomas, legal filings, and contracts.',
+    ctaLabel: 'Explore Translations',
+    ctaAriaLabel: 'Explore USCIS Certified Spanish and English Translation Services',
+  },
+  {
+    title: 'Loan Signing Agent',
+    href: '/loan-signing-agent/',
+    icon: 'loan' as const,
+    summary:
+      'NNA-certified mobile loan signing agent for purchase loans, refinances, HELOCs, reverse mortgages, and seller packages.',
+    ctaLabel: 'Explore Loan Signing',
+    ctaAriaLabel: 'Explore NNA Certified Loan Signing Agent Services',
+  },
+  {
+    title: 'Field Inspections',
+    href: '/field-inspections/',
+    icon: 'inspection' as const,
+    summary:
+      'On-site visual verification, photographs, condition reports, and occupancy checks for lenders, insurers, and asset managers. Visual documentation only.',
+    ctaLabel: 'Learn More',
+    ctaAriaLabel: 'Learn more about Field Inspections in Los Angeles County',
+  },
+];
 
 const featuredAreas = SERVICE_AREAS.filter((area) => area.featured);
 const featuredMid = Math.ceil(featuredAreas.length / 2);
@@ -73,21 +120,21 @@ const rightAreas = featuredAreas.slice(featuredMid);
     </div>
   </section>
 
-  <!-- 2. Our Services (4-Column Hairline Grid matching Board + SEO Buttons) -->
+  <!-- 2. Our Services (5-Column Uniform Hairline Grid) -->
   <section id="services" class="border-b border-fiorini-border bg-fiorini-white py-16 sm:py-20">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <h2 class="section-heading-flanked font-display text-center text-2xl font-medium uppercase tracking-[0.14em] text-fiorini-ink sm:text-3xl">
         Our Services
       </h2>
 
-      <div class="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-fiorini-border">
+      <div class="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-5 lg:gap-0 lg:divide-x lg:divide-fiorini-border">
         {
-          CORE_SERVICES.map((service) => (
-            <div class="flex flex-col items-center px-6 py-2 text-center">
+          HOME_SERVICE_CARDS.map((service) => (
+            <div class="flex flex-col items-center px-4 py-2 text-center xl:px-5">
               <div class="mb-5 flex h-14 w-14 items-center justify-center">
                 <ServiceIcons name={service.icon} class="h-11 w-11 text-fiorini-gold" />
               </div>
-              <h3 class="font-sans text-sm font-bold uppercase tracking-[0.12em] text-fiorini-ink">
+              <h3 class="font-sans text-xs font-bold uppercase tracking-[0.12em] text-fiorini-ink xl:text-sm">
                 {service.title}
               </h3>
               <p class="mt-3 flex-1 text-sm leading-relaxed text-fiorini-muted">
@@ -96,7 +143,7 @@ const rightAreas = featuredAreas.slice(featuredMid);
               <a
                 href={service.href}
                 aria-label={service.ctaAriaLabel}
-                class="mt-5 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-fiorini-ink transition hover:text-fiorini-gold-deep"
+                class="mt-5 inline-flex items-center gap-1.5 whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.12em] text-fiorini-ink transition hover:text-fiorini-gold-deep"
               >
                 <span>{service.ctaLabel}</span>
                 <span class="text-fiorini-gold" aria-hidden="true">&rarr;</span>
@@ -104,29 +151,6 @@ const rightAreas = featuredAreas.slice(featuredMid);
             </div>
           ))
         }
-      </div>
-
-      <!-- Field Inspections Section below Loan Signing Agent -->
-      <div class="mt-10 border border-fiorini-border bg-fiorini-white p-7 sm:p-9">
-        <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-fiorini-gold-deep">
-          02 / ON-SITE REPORTING
-        </p>
-        <h3 class="mt-3 font-display text-3xl font-medium text-fiorini-ink">
-          Field Inspections
-        </h3>
-        <p class="mt-4 max-w-4xl text-base leading-relaxed text-fiorini-muted">
-          On-site inspections and factual verification for properties, assets and businesses. Services may include photographs, visual condition reports and occupancy checks for lenders, insurance companies and asset managers.
-        </p>
-        <p class="mt-4 max-w-4xl text-sm leading-relaxed text-fiorini-muted">
-          Visual documentation only; not an appraisal, structural inspection or insurance claim adjustment.
-        </p>
-        <a
-          href="/field-inspections/"
-          class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-fiorini-gold-deep transition hover:text-fiorini-ink"
-        >
-          <span>Learn more</span>
-          <span aria-hidden="true">&rarr;</span>
-        </a>
       </div>
     </div>
   </section>

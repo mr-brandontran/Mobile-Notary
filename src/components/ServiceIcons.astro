@@ -5,6 +5,7 @@ export interface Props {
     | 'apostille'
     | 'translation'
     | 'loan'
+    | 'inspection'
     | 'pin'
     | 'clock'
     | 'chat'
@@ -66,6 +67,19 @@ const { name, class: className = 'w-10 h-10 text-fiorini-gold' } = Astro.props;
       <path d="M12 19v20h24V19" />
       <path d="M20 33l4-10 4 10" />
       <path d="M21.2 30h5.6" />
+    </svg>
+  )
+}
+
+{
+  name === 'inspection' && (
+    <svg class={className} viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="11" y="9" width="22" height="30" rx="2" />
+      <path d="M17 9V6.5a1.5 1.5 0 0 1 1.5-1.5h7A1.5 1.5 0 0 1 27 6.5V9" />
+      <path d="M16 18h12" />
+      <path d="M16 24h8" />
+      <circle cx="31" cy="31" r="6.5" fill="#ffffff" />
+      <path d="m28.5 31 1.8 1.8 3.5-3.6" />
     </svg>
   )
 }
