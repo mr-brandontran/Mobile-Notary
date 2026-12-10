@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import WhyChooseFiorini from '../components/WhyChooseFiorini.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import { SITE } from '../data/site';
+
+const inspectionTypes = [
+  'Residential & Commercial Occupancy Checks',
+  'Time-Stamped Exterior & Interior Photographs',
+  'Visual Property Condition Reports',
+  'Collateral, Equipment & Asset Verification',
+  'Merchant Site & Business Verification Inspections',
+  'Insurance Loss-Control & Underwriting Photos',
+];
+---
+
+<BaseLayout
+  title="Field Inspections in Los Angeles County | Fiorini Mobile Notary"
+  description="On-site field inspections and factual visual verification for properties, assets, and businesses across Los Angeles County for lenders, insurance companies, and asset managers."
+  serviceSchema={{
+    name: 'Field Inspections in Los Angeles County',
+    serviceType: 'On-Site Property & Business Field Inspections',
+    description:
+      'Visual condition reports, photographs, and occupancy checks for lenders, insurance companies, and asset managers across Los Angeles County.',
+  }}
+>
+  <nav aria-label="Breadcrumb" class="border-b border-fiorini-border bg-fiorini-cream/60 py-2.5">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center gap-2 px-4 text-xs text-fiorini-muted sm:px-6 lg:px-8">
+      <a href="/" class="hover:text-fiorini-ink">Home</a>
+      <span aria-hidden="true">/</span>
+      <span class="font-semibold text-fiorini-ink">Field Inspections</span>
+    </div>
+  </nav>
+
+  <section class="border-b border-fiorini-border bg-fiorini-white py-14 sm:py-20">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-fiorini-gold-deep">
+        02 / ON-SITE REPORTING &middot; LOS ANGELES COUNTY
+      </p>
+      <h1 class="mt-3 font-display text-4xl font-semibold text-fiorini-ink sm:text-5xl">
+        Field Inspections
+      </h1>
+      <p class="mt-5 max-w-3xl text-base leading-relaxed text-fiorini-muted sm:text-lg">
+        On-site inspections and factual verification for properties, assets and businesses. Services may include photographs, visual condition reports and occupancy checks for lenders, insurance companies and asset managers.
+      </p>
+
+      <div class="mt-8 border border-fiorini-border bg-fiorini-cream p-6 sm:p-8">
+        <h2 class="font-display text-2xl font-medium text-fiorini-ink">
+          Field Reporting Capabilities
+        </h2>
+        <ul class="mt-5 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+          {
+            inspectionTypes.map((item) => (
+              <li class="flex items-start gap-3 text-sm text-fiorini-ink-soft sm:text-base">
+                <svg class="mt-1 h-4 w-4 shrink-0 text-fiorini-gold" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>{item}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <p class="mt-6 border-l-2 border-fiorini-gold pl-4 text-sm leading-relaxed text-fiorini-muted">
+        Visual documentation only; not an appraisal, structural inspection or insurance claim adjustment.
+      </p>
+
+      <div class="mt-8 flex flex-wrap gap-4">
+        <a
+          href="/contact/?service=Field+Inspections"
+          class="inline-flex items-center justify-center bg-fiorini-ink px-7 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-fiorini-white transition hover:bg-fiorini-gold-deep"
+        >
+          Request a Field Inspection
+        </a>
+        <a
+          href={SITE.phoneHref}
+          class="inline-flex items-center justify-center border border-fiorini-gold px-7 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-fiorini-ink transition hover:bg-fiorini-cream"
+        >
+          Call {SITE.phoneDisplay}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <WhyChooseFiorini />
+  <CtaBanner heading="Need Reliable On-Site Field Verification in LA County?" />
+</BaseLayout>
