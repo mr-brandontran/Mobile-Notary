@@ -20,14 +20,14 @@ function isActive(href: string, current: string) {
       <img
         src="/images/fiorini-logo-light.png"
         alt={SITE.name}
-        class="h-14 w-auto object-contain sm:h-16"
-        width="180"
-        height="165"
+        class="h-12 w-auto object-contain sm:h-14"
+        width="160"
+        height="125"
       />
     </a>
 
     <!-- Desktop Navigation -->
-    <nav class="hidden items-center gap-5 lg:flex xl:gap-6" aria-label="Main Navigation">
+    <nav class="hidden items-center gap-2.5 lg:flex xl:gap-3.5 2xl:gap-5" aria-label="Main Navigation">
       {
         NAV_ITEMS.map((item, idx) => {
           const active = isActive(item.href, currentPath);
@@ -37,7 +37,7 @@ function isActive(href: string, current: string) {
                 <a
                   href={item.href}
                   class:list={[
-                    'inline-flex items-center py-2 text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors whitespace-nowrap',
+                    'inline-flex items-center py-2 text-[10px] xl:text-[10.5px] font-semibold uppercase tracking-[0.07em] xl:tracking-[0.09em] transition-colors whitespace-nowrap',
                     active
                       ? 'border-b-2 border-fiorini-gold text-fiorini-ink'
                       : 'text-fiorini-ink-soft hover:text-fiorini-gold-deep',
@@ -47,7 +47,7 @@ function isActive(href: string, current: string) {
                 </a>
                 <button
                   type="button"
-                  class="ml-1 inline-flex h-6 w-5 items-center justify-center text-fiorini-gold transition hover:text-fiorini-ink"
+                  class="ml-0.5 inline-flex h-6 w-4 items-center justify-center text-fiorini-gold transition hover:text-fiorini-ink"
                   aria-label={`Toggle ${item.label} submenu`}
                   aria-expanded="false"
                   aria-controls={`nav-dropdown-${idx}`}
@@ -86,7 +86,7 @@ function isActive(href: string, current: string) {
             <a
               href={item.href}
               class:list={[
-                'py-2 text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors whitespace-nowrap',
+                'py-2 text-[10px] xl:text-[10.5px] font-semibold uppercase tracking-[0.07em] xl:tracking-[0.09em] transition-colors whitespace-nowrap',
                 active
                   ? 'border-b-2 border-fiorini-gold text-fiorini-ink'
                   : 'text-fiorini-ink-soft hover:text-fiorini-gold-deep',
@@ -100,12 +100,12 @@ function isActive(href: string, current: string) {
     </nav>
 
     <!-- Primary Header CTA + Mobile Toggle -->
-    <div class="flex items-center gap-3">
+    <div class="flex shrink-0 items-center gap-3">
       <a
         href="/contact/"
-        class="hidden sm:inline-flex items-center justify-center bg-fiorini-ink px-5 py-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-fiorini-white transition hover:bg-fiorini-gold-deep whitespace-nowrap"
+        class="hidden sm:inline-flex items-center justify-center bg-fiorini-ink px-4 py-2.5 xl:px-5 xl:py-3 text-[10.5px] xl:text-[11px] font-semibold uppercase tracking-[0.11em] text-fiorini-white transition hover:bg-fiorini-gold-deep whitespace-nowrap"
       >
-        Book Mobile Notary
+        Book Appointment
       </a>
 
       <button

@@ -105,6 +105,7 @@ export const NAV_ITEMS: NavItem[] = [
     ],
   },
   { label: 'Loan Signing Agent', href: '/loan-signing-agent/' },
+  { label: 'Life Insurance', href: '/life-insurance/' },
   { label: 'About', href: '/about/' },
   { label: 'Contact', href: '/contact/' },
 ];

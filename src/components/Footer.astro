@@ -1,123 +1,95 @@
 ---
-import { CORE_SERVICES, NAV_ITEMS, SITE } from '../data/site';
+import { SITE } from '../data/site';
 import ServiceIcons from './ServiceIcons.astro';
+
+const exploreLinks = [
+  { label: 'Notary & Apostille', href: '/notary-services/' },
+  { label: 'Field Inspections', href: '/contact/?service=Field+Inspections' },
+  { label: 'Life Insurance', href: '/life-insurance/' },
+  { label: 'Request an Appointment', href: '/contact/' },
+];
 ---
 
-<footer class="bg-fiorini-ink text-fiorini-white pb-20 lg:pb-0">
+<footer class="bg-[#141311] text-white pb-20 lg:pb-0">
   <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-    <div class="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
-      <!-- Brand Column -->
-      <div class="space-y-4">
+    <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
+      <!-- Brand + Contact Column -->
+      <div class="space-y-4 lg:col-span-4">
         <a href="/" class="inline-block" aria-label={SITE.name}>
           <img
             src="/images/fiorini-logo-dark.png"
             alt={SITE.name}
             class="h-20 w-auto object-contain"
             width="200"
-            height="183"
+            height="108"
           />
         </a>
-        <p class="text-xs leading-relaxed text-white/70">
-          Mobile Notary, California &amp; Federal Apostille, Certified Translation, and Loan Signing Agent services across Los Angeles County.
-        </p>
-        <div class="inline-flex items-center gap-2 border border-fiorini-gold/40 bg-white/5 px-3 py-1.5 text-[11px] uppercase tracking-[0.12em] text-fiorini-gold-light">
-          <span>CA Commissioned · NNA Certified · Bonded &amp; Insured</span>
+        <div class="space-y-1 text-sm text-[#CFCAC1]">
+          <p class="font-medium text-white">Notary &amp; Apostille Services</p>
+          <p>Professional services. Personal commitment.</p>
+        </div>
+
+        <div class="space-y-2 pt-2 text-xs text-[#CFCAC1]">
+          <a href={SITE.phoneHref} class="flex items-center gap-2.5 transition-colors hover:text-[#C4A055]">
+            <ServiceIcons name="phone" class="h-3.5 w-3.5 shrink-0 text-[#C4A055]" />
+            <span>{SITE.phoneDisplay}</span>
+          </a>
+          <a href={SITE.emailHref} class="flex items-center gap-2.5 transition-colors hover:text-[#C4A055]">
+            <ServiceIcons name="mail" class="h-3.5 w-3.5 shrink-0 text-[#C4A055]" />
+            <span>{SITE.email}</span>
+          </a>
+          <a
+            href={SITE.instagramHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center gap-2.5 transition-colors hover:text-[#C4A055]"
+          >
+            <ServiceIcons name="instagram" class="h-3.5 w-3.5 shrink-0 text-[#C4A055]" />
+            <span>{SITE.instagramHandle}</span>
+          </a>
         </div>
       </div>
 
-      <!-- Navigation Column -->
-      <div>
-        <h3 class="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-fiorini-gold-light">
-          Navigation
-        </h3>
-        <ul class="mt-4 space-y-2.5 text-sm text-white/80">
-          {
-            NAV_ITEMS.map((item) => (
-              <li>
-                <a href={item.href} class="transition-colors hover:text-fiorini-gold-light">
-                  {item.label}
-                </a>
-              </li>
-            ))
-          }
-          <li>
-            <a href="/service-areas/" class="transition-colors hover:text-fiorini-gold-light">
-              Service Areas
-            </a>
-          </li>
-        </ul>
-      </div>
+      <!-- Explore + Insurance Licensing Columns -->
+      <div class="grid grid-cols-2 gap-8 lg:col-span-8 lg:grid-cols-12">
+        <!-- Explore Column -->
+        <div class="lg:col-span-5">
+          <h3 class="font-display text-lg font-medium text-white sm:text-xl">
+            Explore
+          </h3>
+          <ul class="mt-4 space-y-2.5 text-sm text-[#CFCAC1]">
+            {
+              exploreLinks.map((link) => (
+                <li>
+                  <a href={link.href} class="transition-colors hover:text-[#C4A055]">
+                    {link.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
 
-      <!-- Services Column -->
-      <div>
-        <h3 class="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-fiorini-gold-light">
-          Our Services
-        </h3>
-        <ul class="mt-4 space-y-2.5 text-sm text-white/80">
-          {
-            CORE_SERVICES.map((service) => (
-              <li>
-                <a href={service.href} class="transition-colors hover:text-fiorini-gold-light">
-                  {service.title}
-                </a>
-              </li>
-            ))
-          }
-          <li>
-            <a href="/contact/?service=Apostille+Services" class="transition-colors hover:text-fiorini-gold-light">
-              Request Apostille Quote
-            </a>
-          </li>
-          <li>
-            <a href="/contact/?service=Loan+Signing+Agent" class="transition-colors hover:text-fiorini-gold-light">
-              Schedule Loan Signing
-            </a>
-          </li>
-        </ul>
-      </div>
-
-      <!-- Contact Column -->
-      <div>
-        <h3 class="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-fiorini-gold-light">
-          Contact Info
-        </h3>
-        <ul class="mt-4 space-y-3.5 text-sm text-white/85">
-          <li>
-            <a href={SITE.phoneHref} class="flex items-start gap-3 transition-colors hover:text-fiorini-gold-light">
-              <ServiceIcons name="phone" class="mt-0.5 h-4 w-4 shrink-0 text-fiorini-gold-light" />
-              <span>{SITE.phoneDisplay}</span>
-            </a>
-          </li>
-          <li>
-            <a href={SITE.emailHref} class="flex items-start gap-3 transition-colors hover:text-fiorini-gold-light">
-              <ServiceIcons name="mail" class="mt-0.5 h-4 w-4 shrink-0 text-fiorini-gold-light" />
-              <span>{SITE.email}</span>
-            </a>
-          </li>
-          <li class="flex items-start gap-3">
-            <ServiceIcons name="pin" class="mt-0.5 h-4 w-4 shrink-0 text-fiorini-gold-light" />
-            <span>{SITE.serviceAreaLabel}</span>
-          </li>
-          <li class="flex items-start gap-3">
-            <ServiceIcons name="clock" class="mt-0.5 h-4 w-4 shrink-0 text-fiorini-gold-light" />
-            <span>{SITE.hoursLabel} · {SITE.languages}</span>
-          </li>
-          <li>
-            <a
-              href={SITE.instagramHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="flex items-start gap-3 transition-colors hover:text-fiorini-gold-light"
-            >
-              <ServiceIcons name="instagram" class="mt-0.5 h-4 w-4 shrink-0 text-fiorini-gold-light" />
-              <span>{SITE.instagramHandle}</span>
-            </a>
-          </li>
-        </ul>
+        <!-- Insurance Licensing Column -->
+        <div id="insurance-licensing" class="scroll-mt-24 lg:col-span-7">
+          <h3 class="font-display text-lg font-medium text-white sm:text-xl">
+            Insurance licensing
+          </h3>
+          <div class="mt-4 space-y-1.5 text-sm leading-relaxed text-[#CFCAC1]">
+            <p>Insurance agent: Mayra Alejandra Fiorini-Rossell</p>
+            <p>California Insurance License No. 0M87564</p>
+            <p>State of domicile: California</p>
+            <p>License record city: Corona, California</p>
+            <p>Serving Los Angeles County &amp; surrounding areas</p>
+            <p class="pt-3 text-[#A7A196]">
+              Insurance services are offered separately from notary services.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
 
-    <div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-white/60 sm:flex-row">
+    <div class="mt-12 flex flex-col items-start justify-between gap-4 border-t border-[#2F2B23] pt-6 text-xs text-[#A7A196] sm:flex-row sm:items-center">
       <p>&copy; {new Date().getFullYear()} {SITE.name}. All rights reserved.</p>
       <div class="flex items-center gap-6">
         <a href="/privacy-policy/" class="transition-colors hover:text-white">Privacy Policy</a>
